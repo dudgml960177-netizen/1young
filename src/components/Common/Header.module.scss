@@ -1,0 +1,321 @@
+// [ 이 코드로 파일 전체를 덮어쓰세요 ]
+@use "@styles" as *;
+.header {
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  // --- [수정] 좁은 화면에 맞춰 좌우 패딩을 줄입니다 ---
+  padding: 0 $spacing-md;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 10;
+  // flex-shrink를 이용해 요소들이 자연스럽게 줄어들도록 설정
+  gap: $spacing-sm;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm; // 간격 축소
+  // --- [수정] 최소 너비를 줄여 유연성을 확보합니다 ---
+  min-width: 150px;
+  flex-shrink: 0; // 왼쪽 섹션은 줄어들지 않도록 고정
+}
+
+.menuButton {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--color-accent);
+  border-radius: $border-radius-small;
+  cursor: pointer;
+  @include flex-center;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: var(--color-primary);
+    transform: scale(1.05);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.menuIcon {
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.title {
+  font-size: $font-size-xlarge;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  // --- [수정] 좁은 화면에서 텍스트가 잘리지 않도록 합니다 ---
+  white-space: nowrap;
+}
+
+.versionBadge {
+  // (원본과 동일)
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $border-radius-small;
+  cursor: pointer;
+  transition: all $transition-fast;
+  user-select: none;
+
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: $shadow-small;
+  }
+  &:active {
+    transform: translateY(0);
+  }
+  .versionText {
+    font-size: $font-size-small;
+    color: var(--color-text-secondary);
+    font-weight: $font-weight-medium;
+  }
+  .updateDot {
+    color: var(--color-danger);
+    font-size: 8px;
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.centerSection {
+  display: flex;
+  align-items: center;
+  // --- [수정] 중앙 섹션이 공간을 차지하되, 양쪽을 밀어내지 않도록 합니다 ---
+  gap: $spacing-sm; // 간격 축소
+  flex: 1;
+  justify-content: center;
+  min-width: 0; // flex item이 부모보다 커지는 것을 방지
+}
+
+.navButton {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: $border-radius-small;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--color-text);
+  transition: all $transition-fast;
+  flex-shrink: 0; // 버튼 크기 고정
+
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.currentMonth {
+  // --- [수정] 최소 너비를 줄이고 텍스트가 잘리지 않게 합니다 ---
+  min-width: 180px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  h2 {
+    font-size: $font-size-xlarge;
+    font-weight: $font-weight-medium;
+    color: var(--color-text);
+  }
+}
+
+.todayButton {
+  padding: $spacing-xs $spacing-md;
+  border: 1px solid var(--color-primary);
+  background: var(--color-surface);
+  border-radius: $border-radius-small;
+  cursor: pointer;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: var(--color-primary);
+  transition: all $transition-fast;
+  flex-shrink: 0; // 버튼 크기 고정
+  white-space: nowrap; // '오늘' 글자 줄바꿈 방지
+
+  &:hover {
+    background: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: $shadow-small;
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  // --- [수정] 최소 너비를 줄이고 간격을 조정합니다 ---
+  gap: $spacing-xs; // 간격 축소
+  min-width: 150px;
+  justify-content: flex-end;
+  flex-shrink: 0; // 오른쪽 섹션은 줄어들지 않도록 고정
+}
+
+.viewToggle {
+  // (원본과 동일)
+  display: flex;
+  background: var(--color-background);
+  border-radius: $border-radius-small;
+  padding: 2px;
+}
+
+.stickerToggle {
+  // (원본과 동일, 크기 고정)
+  width: 40px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  border-radius: $border-radius-small;
+  cursor: pointer;
+  font-size: 16px;
+  @include flex-center;
+  transition: all $transition-fast;
+  opacity: 0.6;
+  font-size: $font-size-small;
+  font-weight: $font-weight-medium;
+  color: var(--color-text-secondary);
+
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+  &.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    opacity: 1;
+    &:hover { background: var(--color-primary); }
+  }
+  &:active { transform: translateY(0); }
+}
+
+.viewButton {
+  // (원본과 동일)
+  padding: $spacing-xs $spacing-md;
+  border: none;
+  background: transparent;
+  border-radius: $border-radius-small - 2px;
+  cursor: pointer;
+  font-size: $font-size-small;
+  font-weight: $font-weight-medium;
+  color: var(--color-text-secondary);
+  transition: all $transition-fast;
+  white-space: nowrap;
+
+  &:hover { color: var(--color-text); }
+  &.active {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    box-shadow: $shadow-small;
+  }
+}
+
+// (이하 모든 버튼 및 드롭다운 스타일은 원본과 동일하게 유지됩니다)
+.stylingButton, .syncButton, .googleButton {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: $border-radius-small;
+  cursor: pointer;
+  @include flex-center;
+  transition: all $transition-fast;
+  color: var(--color-text);
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: $shadow-small;
+    color: var(--color-primary);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .rotating {
+    animation: rotate 1s linear infinite;
+  }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.googleMenu { position: relative; }
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $border-radius-medium;
+  box-shadow: $shadow-medium;
+  min-width: 200px;
+  overflow: hidden;
+  z-index: 100;
+  animation: dropdownFadeIn 0.2s ease-out;
+
+  button {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: $font-size-small;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background $transition-fast;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    &:hover { background: var(--color-accent); }
+    &:not(:last-child) { border-bottom: 1px solid var(--color-border); }
+  }
+
+  .dangerButton {
+    color: var(--color-danger);
+    &:hover { background: var(--color-danger-light); }
+  }
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

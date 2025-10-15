@@ -1,0 +1,19 @@
+/* 이 파일은 다른 파일들이 변수와 믹스인을 사용할 수 있도록 "전달"하는 허브 역할을 합니다. */
+@forward "variables";
+@forward "mixins";
+
+/* 기본 스타일 초기화 */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ✅ [핵심] 높이 연결고리의 시작점 설정 및 전체 스크롤 차단 */
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}

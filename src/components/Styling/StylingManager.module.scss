@@ -1,0 +1,178 @@
+// [최종 수정] 파일 맨 위에 이 한 줄을 추가하여 변수와 믹스인을 직접 불러옵니다.
+@use "@styles" as *;
+
+// --- 기존 스타일링 매니저 스타일 ---
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.panel {
+  width: 90%;
+  max-width: 800px;
+  height: 90vh;
+  max-height: 700px;
+  background: var(--color-surface);
+  border-radius: $border-radius-large;
+  box-shadow: $shadow-large;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+
+  .title {
+    font-size: $font-size-large;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.closeButton {
+  @include button-reset;
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--color-text-secondary);
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-text);
+  }
+}
+
+.tabs {
+  display: flex;
+  padding: $spacing-sm;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  gap: $spacing-sm;
+}
+
+.tab {
+  @include button-reset;
+  flex: 1;
+  padding: $spacing-sm 0;
+  border-radius: $border-radius-small;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  &.active {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-lg;
+}
+
+// --- 배너 탭 관련 스타일 ---
+.addBannerSection {
+  margin-bottom: $spacing-md;
+}
+
+.addBannerButton {
+  @include button;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  background-color: var(--color-primary);
+  color: white;
+
+  &:hover {
+    background-color: var(--color-secondary);
+  }
+}
+
+// --- 이미지 자르기(크롭) 모달을 위한 스타일 ---
+.cropperOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001; // 스타일링 매니저보다 위에 보이도록
+}
+
+.cropperContainer {
+  background: var(--color-surface);
+  border-radius: $border-radius-large;
+  padding: $spacing-lg;
+  width: 90%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.cropper {
+  position: relative;
+  width: 100%;
+  height: 350px; // 크롭 영역의 높이
+  background: #333;
+}
+
+.cropperControls {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.slider {
+  width: 100%;
+}
+
+.cropperButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}
+
+.cancelButton, .confirmButton {
+  @include button;
+}
+
+.cancelButton {
+  background: var(--color-accent);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  
+  &:hover {
+    background: var(--color-background);
+  }
+}
+
+.confirmButton {
+  background: var(--color-primary);
+  color: white;
+
+  &:hover {
+    background: var(--color-secondary);
+  }
+}

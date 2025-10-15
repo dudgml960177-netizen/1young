@@ -1,0 +1,90 @@
+@use "@styles" as *;
+
+:global(html, body, #root) {
+  height: 100%;
+  overflow: hidden;
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.mainLayout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.contentWrapper {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ✅ calendarContainer에 height:100% 추가(명시적 전달) */
+.calendarContainer {
+  flex: 1;
+  height: 100%; /* ✅ 추가: 부모로부터 높이 전달을 확실히 함 */
+  padding: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sidebarWrapper {
+  width: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-left: 1px solid transparent;
+  transition: width 0.3s ease-in-out, border-color 0.3s ease-in-out;
+
+  .mainLayout.sidebarOpen & {
+    width: $sidebar-width;
+    border-left-color: var(--color-border);
+  }
+}
+/* ✅ 주간 캘린더 그리드 선 정렬 보정 */
+.fc-timegrid-slot {
+  height: auto !important;
+  min-height: 2.8rem;
+}
+
+.fc-scroller {
+  overflow-y: auto !important;
+  max-height: calc(100vh - 150px) !important;
+}
+
+/* 이벤트가 셀 안에서 넘칠 경우 내부 스크롤로 처리 */
+.fc-timegrid-event-harness {
+  overflow-y: auto !important;
+  max-height: 100%;
+}
+
+/* 종일 이벤트 영역 */
+.fc-timegrid-allday {
+  border-bottom: 1px solid #ddd !important;
+}
+
+/* 전체 그리드 라인 유지 */
+.fc-timegrid {
+  border-collapse: separate !important;
+}
+
+.fc-timegrid-axis,
+.fc-col-header-cell {
+  border: 1px solid #ddd !important;
+}
+
+.fc-timegrid-slot-label {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}
